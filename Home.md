@@ -89,3 +89,8 @@ You can easily convert it to an list of object:
 
             var listOfObject = Newtonsoft.Json.JsonConvert.DeserializeObject<List<SelectedItens>>(json);
         }
+
+
+
+***
+# PENDING CODE> AVAILABLE SOON
