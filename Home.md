@@ -7,6 +7,14 @@ https://select2.org/data-sources/ajax
 
 This article does not intend to tell you how select2 ajax works itself neither how setting this up once you can learn this on the right above link, so I am going to move to the real problem.
 
+# COMMOM ISSUE WITH SELECT2
+If you change the url from the given example you may end up in a commom issue where after load all options on the dropdown list you cannot click on it and select an option, you may be sure you are returning a property called `id` otherwise select2 will not set the attribute aria-selected.
+
+more here:https://github.com/select2/select2/issues/3238#issuecomment-90298289
+and here: https://select2.github.io/announcements-4.0.html#changed-id
+
+***
+
 After implementing select2 ajax in your aspnet c# project you may want (of course) get the selected values from the control. We used to do that in different ways like:
 
 1. Using OnSelectedIndexChanged method. That tells us on the code behind that after every single element index change occurs then you can get that particular selected value (or item) on the code behind.
@@ -31,9 +39,10 @@ Here you can use any type of control like hidden fields e etc.
 
 This method will be probably something like:
 
-`function formatRepoSelection (repo) {
-  return repo.full_name || repo.text;
-}`
+		function formatRepoSelection(repo)
+		{
+                     return repo.full_name || repo.text;
+            }
 
 You need change it to store the selected value on the new control created on the step 1 right above:
 
@@ -65,7 +74,7 @@ You need change it to store the selected value on the new control created on the
 			}
 		});
 
-4. Now when you hit button (for instance) you'll have the control `tbSelectIds` filled up with the selected itens in a json format.
+4. Now when you hit a button (for instance) you'll have the control `tbSelectIds` filled up with the selected itens in a json format.
 
 You can easily convert it to an list of object:
 
